@@ -1,0 +1,348 @@
+ /* Base styles */
+body {
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #ffd1dc 0%, #e0c3fc 50%, #b39ddb 100%);
+}
+
+.font-fredoka {
+  font-family: 'Fredoka One', cursive;
+}
+
+/* Mushroom Navigation */
+.mushroom-nav {
+  pointer-events: none;
+}
+
+.mushroom-container {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
+
+.mushroom-link {
+  position: absolute;
+  pointer-events: auto;
+  text-decoration: none;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: bottom center;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+      transform: translateY(0) scale(1);
+  }
+  50% {
+      transform: translateY(-10px) scale(1.05);
+  }
+}
+
+.mushroom-link:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.mushroom-link:nth-child(3) {
+  animation-delay: 1s;
+}
+
+.mushroom-link:nth-child(4) {
+  animation-delay: 1.5s;
+}
+
+.mushroom-link:hover {
+  transform: scale(1.2) translateY(-15px) rotate(5deg);
+}
+
+.mushroom {
+  position: relative;
+  width: 80px;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.2));
+}
+
+.cap {
+  width: 80px;
+  height: 50px;
+  background: white;
+  border: 3px solid #000;
+  border-radius: 50% 50% 5px 5px;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mushroom.pink .cap {
+  background: linear-gradient(135deg, #ff99cc, #ff66b2);
+  box-shadow: inset -5px -5px 15px rgba(0,0,0,0.1),
+              inset 5px 5px 15px rgba(255,255,255,0.3);
+}
+
+.mushroom.purple .cap {
+  background: linear-gradient(135deg, #b19cd9, #9370db);
+  box-shadow: inset -5px -5px 15px rgba(0,0,0,0.1),
+              inset 5px 5px 15px rgba(255,255,255,0.3);
+}
+
+.cap::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 15px;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  box-shadow: 
+      15px 5px 0 rgba(255, 255, 255, 0.6),
+      5px 20px 0 rgba(255, 255, 255, 0.4),
+      20px 15px 0 rgba(255, 255, 255, 0.3);
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 0.4; }
+}
+
+.stem {
+  width: 24px;
+  height: 35px;
+  background: linear-gradient(to right, #f8f8f8, #ffffff, #f0f0f0);
+  border: 3px solid #000;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.text {
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  white-space: nowrap;
+  transition: all 0.4s ease;
+}
+
+/* Hover animations */
+.mushroom:hover .cap {
+  transform: translateY(-8px) scale(1.1) rotate(-5deg);
+}
+
+.mushroom:hover .stem {
+  transform: scaleY(1.15);
+}
+
+.mushroom:hover .text {
+  transform: translateX(-50%) scale(1.1);
+  text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+}
+
+/* Content Sections */
+section {
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+  animation-delay: calc(var(--scroll-position) * 0.2s);
+}
+
+@keyframes fadeIn {
+  from {
+      opacity: 0;
+      transform: translateY(30px);
+  }
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+/* Card and Button Styles */
+.bg-white\/90 {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bg-white\/90:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(31, 38, 135, 0.2);
+}
+
+button {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+  transform: rotate(45deg);
+  transition: 0.5s;
+}
+
+button:hover::after {
+  left: 100%;
+}
+
+/* Floating Decals */
+.floating-decals {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 30;
+  overflow: hidden;
+}
+
+.decal {
+  position: absolute;
+  animation: floatDecal 6s ease-in-out infinite;
+}
+
+/* First set of decals */
+.decal-1.decal-heart {
+  top: 15%;
+  right: 15%;
+  transform: rotate(-10deg);
+  animation-delay: 0.5s;
+}
+
+.decal-1.decal-flower {
+  bottom: 20%;
+  left: 20%;
+  transform: rotate(8deg);
+  animation-delay: 1s;
+}
+
+/* Second set of decals */
+.decal-2.decal-heart {
+  top: 40%;
+  left: 10%;
+  transform: rotate(15deg);
+  animation-delay: 1.5s;
+}
+
+.decal-2.decal-flower {
+  bottom: 35%;
+  right: 25%;
+  transform: rotate(-12deg);
+  animation-delay: 2s;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .decal svg {
+      transform: scale(0.8);
+  }
+  
+  .decal-2.decal-heart {
+      top: 50%;
+      left: 5%;
+  }
+  
+  .decal-2.decal-flower {
+      bottom: 25%;
+      right: 15%;
+  }
+}
+
+@keyframes floatDecal {
+  0% {
+      transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+      transform: translate(15px, -10px) rotate(5deg);
+  }
+  66% {
+      transform: translate(-10px, -15px) rotate(-3deg);
+  }
+  100% {
+      transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+/* Adjust decal positions and animations */
+.decal-1.decal-heart {
+  top: 12%;
+  right: 18%;
+  animation: floatDecal 8s ease-in-out infinite;
+}
+
+.decal-1.decal-flower {
+  bottom: 25%;
+  left: 15%;
+  animation: floatDecal 7s ease-in-out infinite;
+}
+
+.decal-2.decal-heart {
+  top: 45%;
+  left: 8%;
+  animation: floatDecal 9s ease-in-out infinite;
+}
+
+.decal-2.decal-flower {
+  bottom: 30%;
+  right: 20%;
+  animation: floatDecal 6s ease-in-out infinite;
+}
+
+/* Add hover effect to decals */
+.decal svg {
+  transition: transform 0.3s ease;
+}
+
+.decal:hover svg {
+  transform: scale(1.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .mushroom {
+      width: 60px;
+      height: 75px;
+  }
+  
+  .cap {
+      width: 60px;
+      height: 40px;
+  }
+  
+  .stem {
+      width: 18px;
+      height: 25px;
+  }
+  
+  .text {
+      font-size: 14px;
+      bottom: -20px;
+  }
+
+  h1 {
+      font-size: 2.5rem !important;
+  }
+
+  .container {
+      padding: 1rem;
+  }
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
